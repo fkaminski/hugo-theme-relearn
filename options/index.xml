@@ -254,6 +254,13 @@
       <description></description>
     </item>
     <item>
+      <title>Option :: ForceDefaultThemeVariant</title>
+      <link>https://fkaminski.github.io/hugo-theme-relearn/options/forcedefaultthemevariant/index.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://fkaminski.github.io/hugo-theme-relearn/options/forcedefaultthemevariant/index.html</guid>
+      <description></description>
+    </item>
+    <item>
       <title>Option :: HideAuthorDate</title>
       <link>https://fkaminski.github.io/hugo-theme-relearn/options/hideauthordate/index.html</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
@@ -359,10 +366,10 @@
       <description></description>
     </item>
     <item>
-      <title>Option :: Math.output</title>
-      <link>https://fkaminski.github.io/hugo-theme-relearn/options/math.output/index.html</link>
+      <title>Option :: Math.toMath</title>
+      <link>https://fkaminski.github.io/hugo-theme-relearn/options/math.tomath/index.html</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://fkaminski.github.io/hugo-theme-relearn/options/math.output/index.html</guid>
+      <guid>https://fkaminski.github.io/hugo-theme-relearn/options/math.tomath/index.html</guid>
       <description></description>
     </item>
     <item>
@@ -436,6 +443,13 @@
       <description></description>
     </item>
     <item>
+      <title>Option :: Search.index.json</title>
+      <link>https://fkaminski.github.io/hugo-theme-relearn/options/search.index.json/index.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://fkaminski.github.io/hugo-theme-relearn/options/search.index.json/index.html</guid>
+      <description></description>
+    </item>
+    <item>
       <title>Option :: Search.index.URL</title>
       <link>https://fkaminski.github.io/hugo-theme-relearn/options/search.index.url/index.html</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
@@ -492,10 +506,31 @@
       <description></description>
     </item>
     <item>
+      <title>Option :: Table.sortable</title>
+      <link>https://fkaminski.github.io/hugo-theme-relearn/options/table.sortable/index.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://fkaminski.github.io/hugo-theme-relearn/options/table.sortable/index.html</guid>
+      <description></description>
+    </item>
+    <item>
       <title>Option :: ThemeVariant</title>
       <link>https://fkaminski.github.io/hugo-theme-relearn/options/themevariant/index.html</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       <guid>https://fkaminski.github.io/hugo-theme-relearn/options/themevariant/index.html</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Option :: ThemeVariantAuto</title>
+      <link>https://fkaminski.github.io/hugo-theme-relearn/options/themevariantauto/index.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://fkaminski.github.io/hugo-theme-relearn/options/themevariantauto/index.html</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Option :: ThemeVariantPrint</title>
+      <link>https://fkaminski.github.io/hugo-theme-relearn/options/themevariantprint/index.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://fkaminski.github.io/hugo-theme-relearn/options/themevariantprint/index.html</guid>
       <description></description>
     </item>
     <item>

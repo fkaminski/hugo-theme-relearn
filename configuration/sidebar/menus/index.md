@@ -4,7 +4,7 @@ The theme can build menu trees from [the structure of your page files](authoring
 
 ---
 
-- {{% badge style="option" %}}Option{{% /badge %}} Configuration options in your `hugo.toml` apply to all menus.
+- {{% badge style="option" %}}Option{{% /badge %}} Configuration options in your project configuration apply to all menus.
 
 - {{% badge style="frontmatter" %}}Front Matter{{% /badge %}} In case of page structure menus, individual configuration is done via a page's front matter.
 
@@ -12,21 +12,64 @@ The theme can build menu trees from [the structure of your page files](authoring
 
 ---
 
+## Menu Effects
+
+### Marking the Displayed Entry
+
+Instead of merging the entry of the displayed page into the content, the menu can mark it with a rounded box and a bar in the primary color at its start. Add the `effect-menu-marked.css` [effect](configuration/branding/variants#using-effects) to the [imports](configuration/branding/variants#imports) of your variant.
+
+![The menu of the Relearn Light variant](effect-menu-default.png?width=300px&classes=inline)
+![The same menu with the marked entry effect](effect-menu-marked.png?width=300px&classes=inline)
+
+{{< multiconfig file=hugo section=params >}}
+themeVariant = [
+	{ identifier = 'relearn-light', imports = [ 'effect-menu-marked.css' ] }
+]
+{{< /multiconfig >}}
+
+### Expanders at the Start
+
+The [expanders](#expander-for-submenus) of submenus are shown at the end of their entries. To show them at the start instead, add the `effect-menu-expander-start.css` [effect](configuration/branding/variants#using-effects) to the [imports](configuration/branding/variants#imports) of your variant.
+
+![The menu of the Relearn Light variant](effect-menu-default.png?width=300px&classes=inline)
+![The same menu with the expanders at the start](effect-menu-expander-start.png?width=300px&classes=inline)
+
+{{< multiconfig file=hugo section=params >}}
+themeVariant = [
+	{ identifier = 'relearn-light', imports = [ 'effect-menu-expander-start.css' ] }
+]
+{{< /multiconfig >}}
+
+## Fading Under the Menu Header
+
+The menu is cut off where it scrolls under the menu header. To let it fade out there instead, set `--MENU-HEADER-FADE-height` to the height of the fade in [your own variant](configuration/branding/variants#import-and-change).
+
+![The scrolled menu of the Relearn Light variant](menu-header-default.png?width=300px&classes=inline)
+![The same menu fading under the menu header](menu-header-fade.png?width=300px&classes=inline)
+
+````css {title="assets/css/theme-my-branding.css"}
+@import "theme-relearn-light.css";
+
+:root {
+  --MENU-HEADER-FADE-height: 2rem;
+}
+````
+
 ## Expand State of Submenus
 
 {{% badge style="option" %}}Option{{% /badge %}} {{% badge style="frontmatter" %}}Front Matter{{% /badge %}} You can change how submenus appear with `alwaysopen`.
 
 {{% badge style="hugomenu" %}}Menu{{% /badge %}} For Hugo menus, you have to set `params.alwaysopen` instead.
 
-If `alwaysopen=false` for any given entry, its children will not be shown in the menu as long as it is not necessary for the sake of navigation.
+If `alwaysopen` is `false` for any given entry, its children will not be shown in the menu as long as it is not necessary for the sake of navigation.
 
 The theme generates the expand state based on the following rules:
 
 - all parent entries of the active page including their [visible](authoring/meta#hidden) siblings are shown regardless of any settings
 - immediate child entries of the active entry are shown regardless of any settings
-- if not overridden, all other first level entries behave like they would have been given `alwaysopen=false`
-- if not overridden, all other entries of levels besides the first behave like they would have been given `alwaysopen=true`
-- all [visible](authoring/meta#hidden) entries show their immediate child entries if `alwaysopen=true`; this proceeds recursively
+- if not overridden, all other first level entries behave like they would have been given `alwaysopen` set to `false`
+- if not overridden, all other entries of levels besides the first behave like they would have been given `alwaysopen` set to `true`
+- all [visible](authoring/meta#hidden) entries show their immediate child entries if `alwaysopen` is `true`; this proceeds recursively
 - all remaining entries are not shown
 
 {{< multiconfig section=params >}}
@@ -35,9 +78,9 @@ alwaysopen = false
 
 ## Expander for Submenus
 
-{{% badge style="option" %}}Option{{% /badge %}} {{% badge style="frontmatter" %}}Front Matter{{% /badge %}} Set `collapsibleMenu=true` to show submenus as collapsible trees with a clickable expander.
+{{% badge style="option" %}}Option{{% /badge %}} {{% badge style="frontmatter" %}}Front Matter{{% /badge %}} Set `collapsibleMenu` to `true` to show submenus as collapsible trees with a clickable expander.
 
-{{% badge style="hugomenu" %}}Menu{{% /badge %}} For Hugo menus, you have to set `params.collapsibleMenu=true` instead.
+{{% badge style="hugomenu" %}}Menu{{% /badge %}} For Hugo menus, you have to set `params.collapsibleMenu` to `true` instead.
 
 {{< multiconfig section=params >}}
 collapsibleMenu = true
@@ -146,7 +189,7 @@ The following example will not generate clickable menu entries for the `Parent 1
 
 ## Page Trees in Hugo Menus
 
-{{% badge style="hugomenu" %}}Menu{{% /badge %}} An entry of a Hugo menu usually ends where your menu definition ends. If you set `params.type='page'` for an entry with a `pageRef`, the entry is continued by the tree of the page it links to, the same way a [page menu](#page-menu) starting at that page would show it.
+{{% badge style="hugomenu" %}}Menu{{% /badge %}} An entry of a Hugo menu usually ends where your menu definition ends. If you set `params.type` to `page` for an entry with a `pageRef`, the entry is continued by the tree of the page it links to, the same way a [page menu](#page-menu) starting at that page would show it.
 
 This saves you from repeating your page structure in your menu definition. The entry keeps its own title, `pre` and `post`.
 
@@ -164,7 +207,7 @@ The following example shows all tags of your site below the `Tags` entry.
 
 ## Predefined Shortcuts Menu
 
-By default, the theme supports one additional Hugo menu below the page menu in the sidebar named `shortcuts`. You only need to configure it in your `hugo.toml` to appear in your sidebar. For example:
+By default, the theme supports one additional Hugo menu below the page menu in the sidebar named `shortcuts`. You only need to configure it in your project configuration to appear in your sidebar. For example:
 
 {{< multiconfig file=hugo >}}
 [[menu.shortcuts]]
@@ -177,7 +220,7 @@ By default, the theme supports one additional Hugo menu below the page menu in t
 
 {{% badge style="option" %}}Option{{% /badge %}} By default, the predefined shortcut menu has a the title _More_ (in the English translation) displayed above it.
 
-You can disable this title with `disableShortcutsTitle=true`.
+You can disable this title by setting `disableShortcutsTitle` to `true`.
 
 {{< multiconfig file=hugo section=params >}}
 disableShortcutsTitle = true
@@ -192,7 +235,7 @@ other = "Other Great Stuff"
 
 ## Title for Arbitrary Menus
 
-Each menu may have an optional title above its tree. This must be activated for each [menu by setting `disableTitle=false` for each sidebar menu configuration](#defining-sidebar-menus).
+Each menu may have an optional title above its tree. This must be activated for each [menu by setting `disableTitle` to `false` for each sidebar menu configuration](#defining-sidebar-menus).
 
 {{% badge style="frontmatter" %}}Front Matter{{% /badge %}} For page menus, set the `linkTitle` front matter for the root page of the menu. For example in the home page for the default sidebar menu. If no `linkTitle` was set, the title will be taken from your translation files by the key `<identifier>-menuTitle`, where `<identifier>` is the identifier of your sidebar menu configuration.
 
@@ -232,7 +275,7 @@ If you want to learn how to configure different Hugo menus for each language, [s
 
 As these options are arrays, you can define as many menus, as you like in each area. Each menu is displayed as a distinct block in their area. You can configure titles for each menu and dividers between multiple menus.
 
-If you don't set these options in your `hugo.toml`, the theme defaults as follows:
+If you don't set these options in your project configuration, the theme defaults as follows:
 
 - `sidebarheadermenus`:
   - a divider to separate from the logo (depending on the color configuration of the theme variant) if any of the following is configured
@@ -246,7 +289,7 @@ If you don't set these options in your `hugo.toml`, the theme defaults as follow
 - `sidebarfootermenus`:
   - a divider to separate from the `sidebarmenus` if any of the following is configured
   - the language switcher if multilingual is [configured](configuration/sitemanagement/multilingual#turn-off-language-switching)
-  - the variant switcher if multiple variants are [configured](configuration/branding/colors/#multiple-variants)
+  - the variant switcher if multiple variants are [configured](configuration/branding/colors/#changing-the-variant)
   - the history clearer if you [configured](configuration/sidebar/headerfooter#history) to mark visited pages
 
 This comes down to the following pseudo default configuration.
@@ -296,7 +339,7 @@ The Hugo menu generates a menu tree out of a Hugo menu definition with the same 
 | Name                  | Default         | Notes       |
 |-----------------------|-----------------|-------------|
 | **type**              | _&lt;empty&gt;_ | `menu`, required  |
-| **identifier**        | _&lt;empty&gt;_ | The identifier of the menu definition in your `hugo.toml` |
+| **identifier**        | _&lt;empty&gt;_ | The identifier of the menu definition in your project configuration |
 | **main**              | `false`         | Whether to add additional spacing and larger text to the menu |
 | **disableTitle**      | `false`         | Whether to print a title above the menu; for the predefined `shortcuts` menu, accounts to the setting of `disableShortcutsTitle` |
 
@@ -314,6 +357,14 @@ The custom menu allows you to define arbitrary HTML snippets wrapped inside of a
 ### Custom Element
 
 An HTML element snippet of a custom menu has its own parameter. Self-defined snippets have further parameters that are passed to your snippet partial when called. Your snippets must be stored in `layouts/partials/sidebar/element` and the name of the snippet partial needs to be `<TYPE>.html` where `<TYPE>` is the type of the element.
+
+Your snippet receives
+
+- `page`: the displayed page
+- `config`: the configuration of the menu the element is written into, including all of its elements as `elements`
+- `element`: every parameter of the element's configuration
+
+For example, with the configuration `{ type = 'homelink', label = 'Start' }` your snippet finds `Start` in `.element.label`.
 
 | Name                  | Default         | Notes       |
 |-----------------------|-----------------|-------------|

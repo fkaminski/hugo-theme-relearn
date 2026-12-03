@@ -247,6 +247,12 @@
     <xhtml:link rel="alternate" hreflang="art-x-pir" href="https://fkaminski.github.io/hugo-theme-relearn/pir/authoring/index.html" />
   </url>
   <url>
+    <loc>https://fkaminski.github.io/hugo-theme-relearn/configuration/branding/variants/index.html</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fkaminski.github.io/hugo-theme-relearn/configuration/branding/variants/index.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fkaminski.github.io/hugo-theme-relearn/configuration/branding/variants/index.html" />
+    <xhtml:link rel="alternate" hreflang="art-x-pir" href="https://fkaminski.github.io/hugo-theme-relearn/pir/configuration/branding/variants/index.html" />
+  </url>
+  <url>
     <loc>https://fkaminski.github.io/hugo-theme-relearn/configuration/publishing/storedinformation/index.html</loc>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fkaminski.github.io/hugo-theme-relearn/configuration/publishing/storedinformation/index.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://fkaminski.github.io/hugo-theme-relearn/configuration/publishing/storedinformation/index.html" />
@@ -275,12 +281,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fkaminski.github.io/hugo-theme-relearn/authoring/meta/index.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://fkaminski.github.io/hugo-theme-relearn/authoring/meta/index.html" />
     <xhtml:link rel="alternate" hreflang="art-x-pir" href="https://fkaminski.github.io/hugo-theme-relearn/pir/authoring/meta/index.html" />
-  </url>
-  <url>
-    <loc>https://fkaminski.github.io/hugo-theme-relearn/configuration/branding/modules/index.html</loc>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://fkaminski.github.io/hugo-theme-relearn/configuration/branding/modules/index.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://fkaminski.github.io/hugo-theme-relearn/configuration/branding/modules/index.html" />
-    <xhtml:link rel="alternate" hreflang="art-x-pir" href="https://fkaminski.github.io/hugo-theme-relearn/pir/configuration/branding/modules/index.html" />
   </url>
   <url>
     <loc>https://fkaminski.github.io/hugo-theme-relearn/configuration/content/meta/index.html</loc>
@@ -350,16 +350,16 @@
     <xhtml:link rel="alternate" hreflang="art-x-pir" href="https://fkaminski.github.io/hugo-theme-relearn/pir/configuration/sitemanagement/meta/index.html" />
   </url>
   <url>
+    <loc>https://fkaminski.github.io/hugo-theme-relearn/configuration/branding/modules/index.html</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fkaminski.github.io/hugo-theme-relearn/configuration/branding/modules/index.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fkaminski.github.io/hugo-theme-relearn/configuration/branding/modules/index.html" />
+    <xhtml:link rel="alternate" hreflang="art-x-pir" href="https://fkaminski.github.io/hugo-theme-relearn/pir/configuration/branding/modules/index.html" />
+  </url>
+  <url>
     <loc>https://fkaminski.github.io/hugo-theme-relearn/configuration/publishing/stableoutput/index.html</loc>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fkaminski.github.io/hugo-theme-relearn/configuration/publishing/stableoutput/index.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://fkaminski.github.io/hugo-theme-relearn/configuration/publishing/stableoutput/index.html" />
     <xhtml:link rel="alternate" hreflang="art-x-pir" href="https://fkaminski.github.io/hugo-theme-relearn/pir/configuration/publishing/stableoutput/index.html" />
-  </url>
-  <url>
-    <loc>https://fkaminski.github.io/hugo-theme-relearn/configuration/branding/generator/index.html</loc>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://fkaminski.github.io/hugo-theme-relearn/configuration/branding/generator/index.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://fkaminski.github.io/hugo-theme-relearn/configuration/branding/generator/index.html" />
-    <xhtml:link rel="alternate" hreflang="art-x-pir" href="https://fkaminski.github.io/hugo-theme-relearn/pir/configuration/branding/generator/index.html" />
   </url>
   <url>
     <loc>https://fkaminski.github.io/hugo-theme-relearn/authoring/frontmatter/topbar/index.html</loc>
@@ -414,6 +414,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fkaminski.github.io/hugo-theme-relearn/configuration/publishing/sbom/index.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://fkaminski.github.io/hugo-theme-relearn/configuration/publishing/sbom/index.html" />
     <xhtml:link rel="alternate" hreflang="art-x-pir" href="https://fkaminski.github.io/hugo-theme-relearn/pir/configuration/publishing/sbom/index.html" />
+  </url>
+  <url>
+    <loc>https://fkaminski.github.io/hugo-theme-relearn/configuration/branding/generator/index.html</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fkaminski.github.io/hugo-theme-relearn/configuration/branding/generator/index.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fkaminski.github.io/hugo-theme-relearn/configuration/branding/generator/index.html" />
+    <xhtml:link rel="alternate" hreflang="art-x-pir" href="https://fkaminski.github.io/hugo-theme-relearn/pir/configuration/branding/generator/index.html" />
   </url>
   <url>
     <loc>https://fkaminski.github.io/hugo-theme-relearn/configuration/customization/topbar/index.html</loc>
@@ -858,6 +864,12 @@
     <xhtml:link rel="alternate" hreflang="art-x-pir" href="https://fkaminski.github.io/hugo-theme-relearn/pir/options/externallinktarget/index.html" />
   </url>
   <url>
+    <loc>https://fkaminski.github.io/hugo-theme-relearn/options/forcedefaultthemevariant/index.html</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fkaminski.github.io/hugo-theme-relearn/options/forcedefaultthemevariant/index.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fkaminski.github.io/hugo-theme-relearn/options/forcedefaultthemevariant/index.html" />
+    <xhtml:link rel="alternate" hreflang="art-x-pir" href="https://fkaminski.github.io/hugo-theme-relearn/pir/options/forcedefaultthemevariant/index.html" />
+  </url>
+  <url>
     <loc>https://fkaminski.github.io/hugo-theme-relearn/frontmatter/headingpost/index.html</loc>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fkaminski.github.io/hugo-theme-relearn/frontmatter/headingpost/index.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://fkaminski.github.io/hugo-theme-relearn/frontmatter/headingpost/index.html" />
@@ -1056,16 +1068,16 @@
     <xhtml:link rel="alternate" hreflang="art-x-pir" href="https://fkaminski.github.io/hugo-theme-relearn/pir/options/math.force/index.html" />
   </url>
   <url>
-    <loc>https://fkaminski.github.io/hugo-theme-relearn/frontmatter/math.output/index.html</loc>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://fkaminski.github.io/hugo-theme-relearn/frontmatter/math.output/index.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://fkaminski.github.io/hugo-theme-relearn/frontmatter/math.output/index.html" />
-    <xhtml:link rel="alternate" hreflang="art-x-pir" href="https://fkaminski.github.io/hugo-theme-relearn/pir/frontmatter/math.output/index.html" />
+    <loc>https://fkaminski.github.io/hugo-theme-relearn/frontmatter/math.tomath/index.html</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fkaminski.github.io/hugo-theme-relearn/frontmatter/math.tomath/index.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fkaminski.github.io/hugo-theme-relearn/frontmatter/math.tomath/index.html" />
+    <xhtml:link rel="alternate" hreflang="art-x-pir" href="https://fkaminski.github.io/hugo-theme-relearn/pir/frontmatter/math.tomath/index.html" />
   </url>
   <url>
-    <loc>https://fkaminski.github.io/hugo-theme-relearn/options/math.output/index.html</loc>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://fkaminski.github.io/hugo-theme-relearn/options/math.output/index.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://fkaminski.github.io/hugo-theme-relearn/options/math.output/index.html" />
-    <xhtml:link rel="alternate" hreflang="art-x-pir" href="https://fkaminski.github.io/hugo-theme-relearn/pir/options/math.output/index.html" />
+    <loc>https://fkaminski.github.io/hugo-theme-relearn/options/math.tomath/index.html</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fkaminski.github.io/hugo-theme-relearn/options/math.tomath/index.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fkaminski.github.io/hugo-theme-relearn/options/math.tomath/index.html" />
+    <xhtml:link rel="alternate" hreflang="art-x-pir" href="https://fkaminski.github.io/hugo-theme-relearn/pir/options/math.tomath/index.html" />
   </url>
   <url>
     <loc>https://fkaminski.github.io/hugo-theme-relearn/frontmatter/menupageref/index.html</loc>
@@ -1200,6 +1212,9 @@
     <xhtml:link rel="alternate" hreflang="art-x-pir" href="https://fkaminski.github.io/hugo-theme-relearn/pir/options/search.index.disable/index.html" />
   </url>
   <url>
+    <loc>https://fkaminski.github.io/hugo-theme-relearn/options/search.index.json/index.html</loc>
+  </url>
+  <url>
     <loc>https://fkaminski.github.io/hugo-theme-relearn/options/search.index.url/index.html</loc>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fkaminski.github.io/hugo-theme-relearn/options/search.index.url/index.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://fkaminski.github.io/hugo-theme-relearn/options/search.index.url/index.html" />
@@ -1272,6 +1287,18 @@
     <xhtml:link rel="alternate" hreflang="art-x-pir" href="https://fkaminski.github.io/hugo-theme-relearn/pir/shortcodes/siteparam/index.html" />
   </url>
   <url>
+    <loc>https://fkaminski.github.io/hugo-theme-relearn/frontmatter/table.sortable/index.html</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fkaminski.github.io/hugo-theme-relearn/frontmatter/table.sortable/index.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fkaminski.github.io/hugo-theme-relearn/frontmatter/table.sortable/index.html" />
+    <xhtml:link rel="alternate" hreflang="art-x-pir" href="https://fkaminski.github.io/hugo-theme-relearn/pir/frontmatter/table.sortable/index.html" />
+  </url>
+  <url>
+    <loc>https://fkaminski.github.io/hugo-theme-relearn/options/table.sortable/index.html</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fkaminski.github.io/hugo-theme-relearn/options/table.sortable/index.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fkaminski.github.io/hugo-theme-relearn/options/table.sortable/index.html" />
+    <xhtml:link rel="alternate" hreflang="art-x-pir" href="https://fkaminski.github.io/hugo-theme-relearn/pir/options/table.sortable/index.html" />
+  </url>
+  <url>
     <loc>https://fkaminski.github.io/hugo-theme-relearn/shortcodes/tabs/index.html</loc>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fkaminski.github.io/hugo-theme-relearn/shortcodes/tabs/index.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://fkaminski.github.io/hugo-theme-relearn/shortcodes/tabs/index.html" />
@@ -1288,6 +1315,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fkaminski.github.io/hugo-theme-relearn/options/themevariant/index.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://fkaminski.github.io/hugo-theme-relearn/options/themevariant/index.html" />
     <xhtml:link rel="alternate" hreflang="art-x-pir" href="https://fkaminski.github.io/hugo-theme-relearn/pir/options/themevariant/index.html" />
+  </url>
+  <url>
+    <loc>https://fkaminski.github.io/hugo-theme-relearn/options/themevariantauto/index.html</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fkaminski.github.io/hugo-theme-relearn/options/themevariantauto/index.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fkaminski.github.io/hugo-theme-relearn/options/themevariantauto/index.html" />
+    <xhtml:link rel="alternate" hreflang="art-x-pir" href="https://fkaminski.github.io/hugo-theme-relearn/pir/options/themevariantauto/index.html" />
+  </url>
+  <url>
+    <loc>https://fkaminski.github.io/hugo-theme-relearn/options/themevariantprint/index.html</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fkaminski.github.io/hugo-theme-relearn/options/themevariantprint/index.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fkaminski.github.io/hugo-theme-relearn/options/themevariantprint/index.html" />
+    <xhtml:link rel="alternate" hreflang="art-x-pir" href="https://fkaminski.github.io/hugo-theme-relearn/pir/options/themevariantprint/index.html" />
   </url>
   <url>
     <loc>https://fkaminski.github.io/hugo-theme-relearn/options/titleseparator/index.html</loc>

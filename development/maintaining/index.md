@@ -100,6 +100,8 @@ Every third-party resource the project uses is declared in `docs/data/relearn/th
 
 A font is the exception that can be asked. It declares its own version inside the file, where subsetting and conversion both leave it, so `npm run fontversion` in the infra repository reads it back out of what you vendored rather than out of the page you downloaded from.
 
+Roboto Flex is vendored with its weight axis shifted, so the theme can ask for the common weights while the font keeps its light look. After updating its files, run `npm run fontweight` in the infra repository before committing them.
+
 The test suite fails when the declaration and the vendored tree disagree, in either direction: a directory holding files that no component claims, or a component claiming paths that no longer exist. Add a new dependency to the declaration or the build stays red.
 
 **`npm test` also fails when the committed `sbom.cdx.json` is not what the declaration currently renders**, so regenerating is a step of the change rather than an afterthought.
@@ -142,11 +144,12 @@ After a successful run of the action
 - the [SBOM](#sbom) at `sbom.cdx.json` is regenerated
 - the updated files are committed
 - the milestone is closed
-- the repository is tagged with the version number (eg. `1.2.3`), the main version number (eg. `1.2.x`) and the major version number (eg. `1.x`)
+- the repository is tagged with the version number (eg. `1.2.3`), the main version number (eg. `1.2.x`), the major version number (eg. `1.x`) and `latest`
 - a new entry in the [GitHub release list](https://github.com/McShelby/hugo-theme-relearn/releases) with the according changelog will be created
 - `sbom.cdx.json` is attached to that release, so it can be downloaded by version
 - a signed build provenance attestation is issued for the `sbom.cdx.json` at that tag, unless the signing service is unavailable - a release is never held up for it
 - the [official documentation](https://mcshelby.github.io/hugo-theme-relearn/) is built and deployed
+- the [test suite](development/testing)'s baselines of the documentation's file set are regenerated and pushed to the infra repository, so the next scheduled test run passes, and the infra repository is tagged with the release's version; this needs the `INFRA_DEPLOY_KEY` secret holding the private half of a deploy key with write access to the infra repository
 - the version number for the `<meta generator>` is updated to a temporary and committed (this helps to determine if users are running directly on the main branch or are using releases)
 - a new milestone for the next patch release is created (this can later be renamed to a main release if necessary)
 

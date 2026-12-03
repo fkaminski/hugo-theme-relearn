@@ -29,7 +29,7 @@ If you want to display a transparent expandable box without any border, you can 
 | Name                  | Position | Default         | Notes       |
 |-----------------------|----------|-----------------|-------------|
 | **groupid**           |          | _&lt;empty&gt;_ | Arbitrary name of the group the box belongs to.<br><br>Expandable boxes with the same **groupid** synchronize their open state. |
-| **style**             | 1        | `default`       | The style scheme used for the box.<br><br>- by severity: `caution`, `important`, `info`, `note`, `tip`, `warning`<br>- by brand color: `primary`, `secondary`, `accent`<br>- by color: `blue`, `cyan`, `green`, `grey`, `magenta`, `orange`, `red`<br>- by special color: `default`, `transparent`, `code`, `link`, `action`, `inline`<br><br>You can also [define your own styles](#defining-own-styles). |
+| **style**             | 1        | `default`       | The style scheme used for the box.<br><br>- by severity: `caution`, `important`, `info`, `note`, `tip`, `warning`<br>- by brand color: `primary`, `secondary`, `accent`<br>- by color: `blue`, `cyan`, `green`, `grey`, `magenta`, `orange`, `purple`, `red`, `yellow`<br>- by special color: `default`, `transparent`, `code`, `link`, `action`, `inline`<br><br>You can also [define your own styles](#defining-own-styles). |
 | **color**             |          | see notes       | The [CSS color value](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value) to be used. If not set, the chosen color depends on the **style**. Any given value will overwrite the default.<br><br>- for severity styles: a nice matching color for the severity<br>- for all other styles: the corresponding color |
 | **title**             | 2        | see notes       | Arbitrary text for the box title. Depending on the **style** there may be a default title. Any given value will overwrite the default.<br><br>- for severity styles: the matching title for the severity<br>- for all other styles: _&lt;empty&gt;_<br><br>If you want no title for a severity style, you have to set this parameter to `" "` (a non empty string filled with spaces) |
 | **icon**              | 3        | see notes       | [Font Awesome icon name](shortcodes/icon#finding-an-icon) set to the left of the title. Depending on the **style** there may be a default icon. Any given value will overwrite the default.<br><br>- for severity styles: a nice matching icon for the severity<br>- for all other styles: _&lt;empty&gt;_<br><br>If you want no icon for a severity style, you have to set this parameter to `" "` (a non empty string filled with spaces) |
@@ -76,6 +76,19 @@ The first line of the Markdown syntax only has room for **style**, **title** and
 Without it, Hugo doesn't recognize the line, so it is printed as text below the box and the parameters are ignored. The shortcode and partial syntax work regardless.
 
 [See the example](#with-user-defined-color-font-awesome-brand-icon-and-markdown-in-title-and-content) on how the attributes are written.
+
+### Showing Callouts Light
+
+Instead of a filled box with a frame, callouts can show just a bar in their color at the start, with their title in that color. Add the `effect-callout-light.css` [effect](configuration/branding/variants#using-effects) to the [imports](configuration/branding/variants#imports) of your variant.
+
+![A callout of the Relearn Light variant](effect-callout-default.png?width=300px&classes=inline)
+![The same callout with the light callout effect](effect-callout-light.png?width=300px&classes=inline)
+
+{{< multiconfig file=hugo section=params >}}
+themeVariant = [
+	{ identifier = 'relearn-light', imports = [ 'effect-callout-light.css' ] }
+]
+{{< /multiconfig >}}
 
 ## Examples
 
@@ -160,10 +173,20 @@ Without it, Hugo doesn't recognize the line, so it is printed as text below the 
   content: |
     A **orange** disclaimer
 
+- style: "purple"
+  title: "Purple"
+  content: |
+    A **purple** disclaimer
+
 - style: "red"
   title: "Red"
   content: |
     A **red** disclaimer
+
+- style: "yellow"
+  title: "Yellow"
+  content: |
+    A **yellow** disclaimer
 {{% /multishortcode %}}
 
 ### By Special Color
@@ -305,7 +328,7 @@ content: '```
 
 #### User-defined Style
 
-Self-defined styles can be [configured](#defining-own-styles) in your `hugo.toml` and used for every shortcode, that accepts a `style` parameter.
+Self-defined styles can be [configured](#defining-own-styles) in your project configuration and used for every shortcode, that accepts a `style` parameter.
 
 {{< multiconfig file=hugo section=params >}}
 boxStyle = [

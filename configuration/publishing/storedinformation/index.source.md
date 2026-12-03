@@ -1,9 +1,10 @@
-+++
-categories = ['explanation']
-description = "Information on what's stored on the reader's side"
-title = 'GDPR & Cookie Consent'
-weight = 3
-+++
+---
+categories:
+- explanation
+description: Information on what's stored on the reader's side
+title: GDPR & Cookie Consent
+weight: 3
+---
 
 The theme will store information in the reader's browser. Those are essential information and are considered to fall under the exception clause in [DIRECTIVE 2002/58/EC OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL, Art. 5(3)](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02002L0058-20091219#id-8b90d9c9-eb09-44f5-a58d-51d9cb3a50cd).
 
@@ -11,7 +12,7 @@ The theme will store information in the reader's browser. Those are essential in
 
 ## Stored Theme Information
 
-The theme stores the following information in localstorage or sessionstorage.
+The theme stores the following information in localstorage or sessionstorage. If your site is opened from the file system, the selected theme variant is stored in a session cookie instead, if the browser supports this. Firefox forgets it when it is restarted.
 
 - The scroll position of the content area to be restored on browser back navigation.
 
@@ -31,7 +32,7 @@ The theme stores the following information in localstorage or sessionstorage.
 
 - The selected theme variant to carry over to the following presented pages.
 
-  This can be turned off by only having [one theme variant configured](configuration/branding/colors#single-variant).
+  This can be turned off by only having [one theme variant configured](configuration/branding/colors#changing-the-variant). With [`forceDefaultThemeVariant`](configuration/branding/colors#force-the-default-variant), it is stored in the sessionstorage.
 
 ## Stored Third Party Information
 

@@ -1,7 +1,8 @@
-+++
-categories = ['explanation', 'howto']
-description = "Recipe t' create various documentat'n scrrreenshots"
-title = "Scrrrenshootin'"
-weight = 5
-+++
+---
+categories:
+- howto
+description: How t' recreate th' scrrreenshots o' th' repository an' th' docs
+title: Scrrrenshootin'
+weight: 5
+---
 {{< piratify >}}

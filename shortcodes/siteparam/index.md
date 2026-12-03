@@ -1,6 +1,6 @@
 # SiteParam
 
-The `siteparam` shortcode prints values of site-wide params contained in your `hugo.toml`.
+The `siteparam` shortcode prints values of site-wide params contained in your project configuration.
 
 {{% multishortcode name="siteparam" print="false" %}}
 name = "siteparam.test.greetings"
@@ -24,13 +24,13 @@ To print params from a page's front matter and falling back to the site options,
 
 ### `editURL`
 
-{{% multishortcode name="siteparam" format="`editURL` value: %s" %}}
+{{% multishortcode name="siteparam" format="`editURL` value: `%s`" %}}
 name = "editURL"
 {{% /multishortcode %}}
 
 ### Nested Parameter with Markdown and HTML Formatting
 
-To use formatted parameter, add this in your `hugo.toml`:
+To use formatted parameter, add this in your project configuration:
 
 {{< multiconfig file=hugo >}}
 [markup.goldmark.renderer]

@@ -1,15 +1,21 @@
-+++
-date = '2022-04-02'
-description = 'A demo page below a hidden section'
-tags = ['fruits', 'the hidden']
-title = 'Lemon'
-weight = 10
-
-[params]
-  flavor = 'sour'
-  priority = 7
-  status = 'published'
-+++
+---
+date: '2022-04-02'
+description: A demo page below a hidden section
+params:
+  flavor: sour
+  growers:
+  - continent: Asia
+    country: India
+  - continent: North America
+    country: Mexico
+  priority: 7
+  status: published
+tags:
+- fruits
+- the hidden
+title: Lemon
+weight: 10
+---
 
 ![Lemon](featured.png)
 

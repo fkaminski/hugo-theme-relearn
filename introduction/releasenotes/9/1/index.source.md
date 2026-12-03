@@ -1,13 +1,12 @@
-+++
-title = 'Version 9.1'
-type = 'releasenotes'
-weight = -1
-
-[params]
-  disableToc = false
-  hidden = true
-  minHugoVersion = '0.165.0'
-+++
+---
+params:
+  disableToc: false
+  hidden: true
+  minHugoVersion: 0.165.0
+title: Version 9.1
+type: releasenotes
+weight: -1
+---
 
 ## 9.1.0 (2026-09-13) {#9-1-0}
 
@@ -35,7 +34,7 @@ weight = -1
 
 - {{% badge style="change" %}}Change{{% /badge %}} The Perfect Scrollbar library is no longer shipped with the theme. All scrollbars are the ones of your browser now, styled by the theme.
 
-  The scrollbars colors come from new [theme variant](configuration/branding/colors/#modifying-variants) variables, four for each of the three areas, the main content, the menu and the topbar flyouts. `MAIN-SCROLLBAR-THUMB-color`, `MENU-SCROLLBAR-THUMB-color` and `TOPBAR-SCROLLBAR-THUMB-color` color the moving thumb, `MAIN-SCROLLBAR-TRACK-color`, `MENU-SCROLLBAR-TRACK-color` and `TOPBAR-SCROLLBAR-TRACK-color` the track it moves in. Each of them has a `-HOVER` counterpart - like `MAIN-SCROLLBAR-THUMB-HOVER-color` or `MENU-SCROLLBAR-TRACK-HOVER-color` - for the respective hovered area.
+  The scrollbars colors come from new [theme variant](configuration/branding/variants/#modifying-variants) variables, four for each of the three areas, the main content, the menu and the topbar flyouts. `MAIN-SCROLLBAR-THUMB-color`, `MENU-SCROLLBAR-THUMB-color` and `TOPBAR-SCROLLBAR-THUMB-color` color the moving thumb, `MAIN-SCROLLBAR-TRACK-color`, `MENU-SCROLLBAR-TRACK-color` and `TOPBAR-SCROLLBAR-TRACK-color` the track it moves in. Each of them has a `-HOVER` counterpart - like `MAIN-SCROLLBAR-THUMB-HOVER-color` or `MENU-SCROLLBAR-TRACK-HOVER-color` - for the respective hovered area.
 
   How many of those twelve colors you see an effect from depends on the scrollbar model your browser implements, so don't expect all of them to show everywhere. Where the theme draws the menus scrollbar itself, all four of its colors apply and the thumb reacts to being hovered on its own. A browser that offers only the standard styling has no state for the thumb, so there the `-HOVER` colors are taken while the surrounding area is hovered instead. And where a browser draws an overlay scrollbar for the content or the topbar flyouts, it keeps its own and the four colors of that area go unused.
 
@@ -61,7 +60,7 @@ weight = -1
 
   Joined, the two are the location of the displayed page on your disk during build, which lets the edit button open your local editor instead of a web service.
 
-  {{< multiconfig >}}
+  {{< multiconfig section=params >}}
   editURL = 'vscode://file/${BaseDir}/${FilePath}'
   {{< /multiconfig >}}
 

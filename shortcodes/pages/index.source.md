@@ -1,13 +1,17 @@
-+++
-categories = ['howto', 'reference']
-description = 'Group, order and list pages of your site'
-frontmatter = ['ordersectionsby', 'pages']
-options = ['ordersectionsby']
-title = 'Pages'
-
-[params]
-  alwaysopen = false
-+++
+---
+categories:
+- howto
+- reference
+description: Group, order and list pages of your site
+frontmatter:
+- ordersectionsby
+- pages
+options:
+- ordersectionsby
+params:
+  alwaysopen: false
+title: Pages
+---
 
 The `pages` shortcode lists pages of your site in various display layouts, optionally grouped and ordered.
 
@@ -31,7 +35,7 @@ The query assembles the pages as a internal tree structure, similar to the menu.
 
 | Name           | Default           | Notes       |
 |----------------|-------------------|-------------|
-| **pageref**    | _&lt;empty&gt;_   | A reference to the page whose pages are listed and whose front matter is read, like `/shortcodes/pages/fruits` or relative to the current page like `fruits`.<br><br>If set and it doesn't resolve to a page, the build fails. If not set, the current page is used or, if called as partial, the page given in `page`. |
+| **pageref**    | _&lt;empty&gt;_   | A reference to the page whose pages are listed, like `/shortcodes/pages/fruits` or relative to the current page like `fruits`.<br><br>If set and it doesn't resolve to a page, the build fails. If not set, the current page is used or, if called as partial, the page given in `page`. |
 | **axis**       | see notes         | Along which axis the pages are collected, seen from the page.<br><br>- `descendants`: the children of the page, and with `levels` above `1` their descendants down to that many levels<br>- `siblings`: the other children of the page's parent<br>- `ancestors`: the parent, its parent and so on, up to `levels` levels<br>- `taxonomy`: the terms of a taxonomy page<br>- `term`: the pages of a term page<br><br>Defaults to `taxonomy` on taxonomy pages, `term` on term pages and `descendants` everywhere else. |
 | **levels**     | `1`               | For `axis=descendants`, how many levels to go down, for `axis=ancestors`, how many levels to go up. For example, `axis=ancestors` with `levels=1` lists just the parent. To get all of them, set this to a high number, eg. `999`. |
 | **flatten**    | `false`           | When `true`, lists all collected pages as one list instead of a tree. Without `orderby` the pages keep the order of the tree, a parent before the pages below it; with `orderby` all pages are ordered together, and with `groupby` each page is grouped on its own. |
@@ -61,7 +65,7 @@ The display renders the pages the query found, group by group if they were group
 
 ### Configuration
 
-To use this shortcode you need to enable block attributes in your `hugo.toml`.
+To use this shortcode you need to enable block attributes in your project configuration.
 
 {{< multiconfig file=hugo >}}
 [markup.goldmark.parser.attribute]
@@ -70,7 +74,7 @@ To use this shortcode you need to enable block attributes in your `hugo.toml`.
 
 ### Front Matter
 
-Every parameter but `pageref` can also be set in the front matter of the page whose pages are listed, as `params.pages.<name>`, eg. `params.pages.display`. The front matter adds to the parameters given to the shortcode. If a parameter is given in both, the shortcode wins. If you want to reset a parameter set elsewhere to no value, set it to a string containing only whitespace like `" "`.
+Every parameter but `pageref` can also be set in the front matter of the page the shortcode is called in, as `params.pages.<name>`, eg. `params.pages.display`. The front matter adds to the parameters given to the shortcode. If a parameter is given in both, the shortcode wins. If the shortcode is called with `pageref`, no front matter is read, neither that of the calling page nor that of the referenced one. If you want to reset a parameter set elsewhere to no value, set it to a string containing only whitespace like `" "`.
 
 Taxonomy and term pages are grouped by the first letter and shown in columns only as long as their front matter sets no `pages` parameter at all. Once it sets any, `groupby` and `columns` default to the same values as everywhere else, so you only get what you ask for.
 
@@ -106,7 +110,7 @@ Everything after a function's name is its argument. An argument is either a numb
 | `path`                                        | the logical path |
 | `section`                                     | the top-level section |
 | `date`, `lastmod`, `publishdate`, `expirydate`| the respective date; a date that is not set has no value |
-| `params.<name>`                               | a value of the page's front matter `params`; use dots to reach deeper, like `params.author.name`; a list or a map has no value |
+| `params.<name>`                               | a value of the page's front matter `params`; use dots to reach deeper, like `params.author.name`; a list or a map has no value unless `nth` or `key` reaches into it |
 
 ### Functions
 
@@ -114,6 +118,8 @@ A text argument is shown with its delimiters, like `'<layout>'`, a number argume
 
 | Name                   | Result |
 |------------------------|--------|
+| `nth <n>`              | the n-th element of a list, counting from 1, like `params.locations \| nth 1` for the first location |
+| `key '<name>'`         | the value of a key in a map, like `params.locations \| nth 1 \| key 'city'` for the city of the first location; the key is matched as written in a map taken from a list by `nth`, and ignoring case otherwise |
 | `upper`                | the text in upper case |
 | `lower`                | the text in lower case |
 | `trim`                 | the text without leading and trailing whitespace |
@@ -178,7 +184,7 @@ The `cards` display uses the [`cards` shortcode](shortcodes/cards) to show each 
 - the title of the page as card title
 - if `description=true` the summary
 
-The `cards` display writes HTML. If you have `goldmark.renderer.unsafe=false` (which is the default if you don't set it), you have to use `{{</* pages */>}}` instead of `{{%/* pages */%}}`.
+The `cards` display writes HTML. If you have `markup.goldmark.renderer.unsafe` set to `false` (which is the default if you don't set it), you have to use `{{</* pages */>}}` instead of `{{%/* pages */%}}`.
 
 ### Own Card Templates
 
@@ -305,6 +311,31 @@ The pages grouped by a front matter parameter, the best ones first. The demo pag
   orderby: "params.priority desc, title"
   headinglevel: "4"
   columns: "2"
+{{% /multishortcode %}}
+
+### Main Growers
+
+The pages grouped by the country growing the most of their fruit. The front matter lists the growers of each fruit, the largest first, each with its `country` and `continent`:
+
+````yaml
+params:
+  growers:
+  - continent: Asia
+    country: China
+  - continent: North America
+    country: United States
+````
+
+`nth 1` takes the first grower of the list and `key 'country'` its country. With `key 'continent'` instead, the pages would be grouped by continent.
+
+{{% multishortcode name="pages" %}}
+- pageref: "fruits"
+  levels: "999"
+  kind: "leaf"
+  flatten: "true"
+  groupby: "params.growers | nth 1 | key 'country'"
+  orderby: "linktitle"
+  headinglevel: "4"
 {{% /multishortcode %}}
 
 ### Related Pages
